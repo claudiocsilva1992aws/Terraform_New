@@ -1,0 +1,8 @@
+AWS_ACCESS_KEY    = "YOUR_ACCESS_KEY_HERE"
+AWS_SECRET_KEY    = "YOUR_SECRET_KEY_HERE"
+AWS_REGION        = "us-east-2"
+bucket_name       = "your-unique-bucket-name-us-east-2"
+environment       = "dev"
+project           = "terraform-learning"
+force_destroy     = true
+enable_versioning = false
