@@ -1,0 +1,12 @@
+# Terraform sensitive and local files
+terraform.tfvars
+*.auto.tfvars
+*.tfstate
+*.tfstate.*
+.terraform/
+crash.log
+crash.*.log
+
+# Keys
+*.pem
+*.key

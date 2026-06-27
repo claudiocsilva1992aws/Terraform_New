@@ -1,0 +1,6 @@
+AWS_ACCESS_KEY = "YOUR_ACCESS_KEY_HERE"
+AWS_SECRET_KEY = "YOUR_SECRET_KEY_HERE"
+AWS_REGION     = "us-east-1"
+ami            = "ami-08f44e8eca9095668"
+instance_type  = "t2.micro"
+instance_name  = "demoinstnce"

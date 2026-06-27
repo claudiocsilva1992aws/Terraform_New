@@ -1,0 +1,130 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: CloudWatch dashboard to monitor the EC2 instance created by Terraform (terraform-my-first-instance)
+
+Parameters:
+  InstanceId:
+    Type: String
+    Default: i-0d0235b085d6e2d17
+    Description: EC2 instance ID to monitor
+
+  DashboardName:
+    Type: String
+    Default: terraform-my-first-instance-dashboard-cfn
+    Description: Name of the CloudWatch dashboard
+
+Resources:
+  EC2MonitoringDashboard:
+    Type: AWS::CloudWatch::Dashboard
+    Properties:
+      DashboardName: !Ref DashboardName
+      DashboardBody: !Sub |
+        {
+          "widgets": [
+            {
+              "type": "metric",
+              "x": 0,
+              "y": 0,
+              "width": 12,
+              "height": 6,
+              "properties": {
+                "metrics": [
+                  [ "AWS/EC2", "CPUUtilization", "InstanceId", "${InstanceId}" ]
+                ],
+                "view": "timeSeries",
+                "stacked": false,
+                "region": "us-east-1",
+                "title": "CPU Utilization",
+                "period": 300,
+                "stat": "Average"
+              }
+            },
+            {
+              "type": "metric",
+              "x": 0,
+              "y": 6,
+              "width": 12,
+              "height": 6,
+              "properties": {
+                "metrics": [
+                  [ "AWS/EC2", "NetworkIn", "InstanceId", "${InstanceId}", { "stat": "Sum", "label": "Network In" } ],
+                  [ ".", "NetworkOut", ".", ".", { "stat": "Sum", "label": "Network Out" } ]
+                ],
+                "view": "timeSeries",
+                "stacked": false,
+                "region": "us-east-1",
+                "title": "Network Traffic",
+                "period": 300
+              }
+            },
+            {
+              "type": "metric",
+              "x": 0,
+              "y": 12,
+              "width": 6,
+              "height": 6,
+              "properties": {
+                "metrics": [
+                  [ "AWS/EC2", "DiskReadBytes", "InstanceId", "${InstanceId}", { "stat": "Sum", "label": "Disk Read" } ],
+                  [ ".", "DiskWriteBytes", ".", ".", { "stat": "Sum", "label": "Disk Write" } ]
+                ],
+                "view": "timeSeries",
+                "stacked": false,
+                "region": "us-east-1",
+                "title": "Disk I/O",
+                "period": 300
+              }
+            },
+            {
+              "type": "metric",
+              "x": 6,
+              "y": 12,
+              "width": 6,
+              "height": 6,
+              "properties": {
+                "metrics": [
+                  [ "AWS/EC2", "CPUCreditBalance", "InstanceId", "${InstanceId}" ],
+                  [ ".", "CPUCreditUsage", ".", "." ]
+                ],
+                "view": "timeSeries",
+                "stacked": false,
+                "region": "us-east-1",
+                "title": "CPU Credits (t2.micro)",
+                "period": 300,
+                "stat": "Average"
+              }
+            },
+            {
+              "type": "metric",
+              "x": 0,
+              "y": 18,
+              "width": 12,
+              "height": 6,
+              "properties": {
+                "metrics": [
+                  [ "AWS/EC2", "StatusCheckFailed", "InstanceId", "${InstanceId}", { "label": "Any Status Check Failed" } ],
+                  [ ".", "StatusCheckFailed_Instance", ".", ".", { "label": "Instance Status Check Failed" } ],
+                  [ ".", "StatusCheckFailed_System", ".", ".", { "label": "System Status Check Failed" } ]
+                ],
+                "view": "timeSeries",
+                "stacked": false,
+                "region": "us-east-1",
+                "title": "Status Checks",
+                "period": 300,
+                "stat": "Sum"
+              }
+            }
+          ]
+        }
+
+Outputs:
+  DashboardName:
+    Description: CloudWatch dashboard name
+    Value: !Ref DashboardName
+
+  DashboardURL:
+    Description: Link to open the dashboard in the AWS Console
+    Value: !Sub "https://${AWS::Region}.console.aws.amazon.com/cloudwatch/home?region=${AWS::Region}#dashboards:name=${DashboardName}"
+
+  MonitoredInstanceId:
+    Description: EC2 instance being monitored
+    Value: !Ref InstanceId

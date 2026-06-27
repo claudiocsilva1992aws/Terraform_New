@@ -1,5 +1,8 @@
-
 resource "aws_instance" "MyFirstInstnace" {
-  ami           = "ami-0b6d9d3d33ba97d99"
-  instance_type = "t2.micro"
+  ami           = var.ami
+  instance_type = var.instance_type
+
+  tags = {
+    Name = var.instance_name
+  }
 }
